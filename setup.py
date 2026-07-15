@@ -61,9 +61,9 @@ setup(
         "click",
         # 'gym==0.13',  # default to this stable point if caught in gym issues.
         "gymnasium==0.29.1",
-        "mujoco==3.3.3",
+        "mujoco==3.5.0",
         "numpy>=2",
-        "dm-control==1.0.31",
+        "dm-control==1.0.37",
         "termcolor",
         "sk-video",
         "flatten_dict",
