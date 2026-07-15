@@ -419,7 +419,11 @@ class Robot():
                 else:
                     sen = []
                     for sensor in device['sensor']:
-                        s = self.sim.data.sensordata[sensor['sim_id']]
+                        # sensordata is addressed by sensor_adr (cached as
+                        # sensordata_id), not by the sensor's index: the two
+                        # coincide only while every preceding sensor is scalar
+                        # (e.g. rangefinders with normal/point data are 3-dim)
+                        s = self.sim.data.sensordata[sensor['sensordata_id']]
                         # ensure range
                         s = np.clip(s, sensor['range'][0], sensor['range'][1])
                         # add noise
